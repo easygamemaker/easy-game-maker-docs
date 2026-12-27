@@ -59,10 +59,10 @@ const page: DocPage = {
         {
           type: 'callout',
           kind: 'warning',
-          title: t('Keys are consumed', 'As teclas são consumidas'),
+          title: t('The browser action of keys is blocked', 'A ação do navegador para as teclas é bloqueada'),
           text: t(
-            "For keys without Ctrl, Cmd or Alt, the manager calls `preventDefault` and `stopImmediatePropagation`, so browser shortcuts and page scrolling by keyboard do not fire. When the focused element is an `INPUT`, `TEXTAREA` or `SELECT`, typing is left alone. `PointerEvent2D` and `KeyEvent2D` are exported types.",
-            "Para teclas sem Ctrl, Cmd ou Alt, o manager chama `preventDefault` e `stopImmediatePropagation`, então atalhos do navegador e rolagem da página pelo teclado não disparam. Quando o elemento focado é um `INPUT`, `TEXTAREA` ou `SELECT`, a digitação é deixada em paz. `PointerEvent2D` e `KeyEvent2D` são tipos exportados.",
+            "For keys without Ctrl, Cmd or Alt, the manager calls `preventDefault`, so browser shortcuts and page scrolling by keyboard do not fire. Other listeners of the page still get the event, with `event.defaultPrevented` set to `true` when the game took the key. Before 0.4.1 they did not receive it at all. When the focused element is an `INPUT`, `TEXTAREA` or `SELECT`, typing is left alone. `PointerEvent2D` and `KeyEvent2D` are exported types.",
+            "Para teclas sem Ctrl, Cmd ou Alt, o manager chama `preventDefault`, então atalhos do navegador e rolagem da página pelo teclado não disparam. Os outros listeners da página ainda recebem o evento, com `event.defaultPrevented` igual a `true` quando o jogo ficou com a tecla. Antes da 0.4.1 eles nem o recebiam. Quando o elemento focado é um `INPUT`, `TEXTAREA` ou `SELECT`, a digitação é deixada em paz. `PointerEvent2D` e `KeyEvent2D` são tipos exportados.",
           ),
         },
       ],

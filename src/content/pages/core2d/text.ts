@@ -23,7 +23,7 @@ const page: DocPage = {
             { name: 'fontSize', type: 'number', default: '16', description: t('Size in pixels.', 'Tamanho em pixels.') },
             { name: 'fontFamily', type: 'string', default: "'Arial, sans-serif'", description: t('Any CSS (Cascading Style Sheets) font-family string. Load custom fonts through [assets](/core/assets) first.', 'Qualquer string de font-family do CSS (Cascading Style Sheets). Carregue fontes personalizadas antes, pelos [assets](/core/assets).') },
             { name: 'color', type: 'string', default: "'#ffffff'", description: t('Any CSS color string.', 'Qualquer string de cor CSS.') },
-            { name: 'align', type: 'CanvasTextAlign', default: "'left'", description: t('Canvas text alignment.', 'Alinhamento de texto do canvas.') },
+            { name: 'align', type: 'CanvasTextAlign', default: "'left'", description: t('Side of the text box the text is drawn from. It does not move the box: to end the text at `x`, use `anchorX = 1`. `right` and `end` need 0.4.1 or later.', 'Lado da caixa de texto de onde o texto é desenhado. Não move a caixa: para o texto terminar em `x`, use `anchorX = 1`. `right` e `end` exigem a 0.4.1 ou mais nova.') },
             { name: 'name', type: 'string', description: t('Optional label.', 'Rótulo opcional.') },
           ],
         },
@@ -31,7 +31,7 @@ const page: DocPage = {
           type: 'props',
           title: t('Live properties', 'Propriedades dinâmicas'),
           rows: [
-            { name: 'text, fontSize, fontFamily, color, fontWeight', type: 'string | number', description: t('Setters that mark the text dirty when the value actually changes. `fontWeight` (default `normal`) is also a constructor option.', 'Setters que marcam o texto como sujo quando o valor realmente muda. `fontWeight` (padrão `normal`) também é uma opção do construtor.') },
+            { name: 'text, fontSize, fontFamily, color, fontWeight, align', type: 'string | number', description: t('Setters that mark the text dirty when the value actually changes. `fontWeight` (default `normal`) is also a constructor option.', 'Setters que marcam o texto como sujo quando o valor realmente muda. `fontWeight` (padrão `normal`) também é uma opção do construtor.') },
             { name: 'baseline', type: 'CanvasTextBaseline', default: "'top'", description: t('Plain field, read when the texture is rendered.', 'Campo simples, lido quando a textura é renderizada.') },
             { name: 'width, height', type: 'number', readonly: true, description: t('Measured as soon as the text or its style changes: text width plus 4 px, and `fontSize * 1.4`. They are available before the first frame (in a runtime without a 2D canvas they stay 0 until the first render).', 'Medidos assim que o texto ou o estilo muda: largura do texto mais 4 px, e `fontSize * 1.4`. Já valem antes do primeiro quadro (em um ambiente sem canvas 2D continuam 0 até a primeira renderização).') },
           ],
