@@ -4,8 +4,8 @@ const page: DocPage = {
   slug: '/build/mobile',
   title: t('iOS & Android', 'iOS & Android'),
   description: t(
-    'The iOS and Android targets are not available in 0.2.0. What the builders will produce, the settings they read and how to test on a phone today.',
-    'Os alvos iOS e Android não estão disponíveis na 0.2.0. O que os builders vão gerar, as configurações que leem e como testar em um celular hoje.',
+    'The iOS and Android targets are not available in 0.5.0. What the builders will produce, the settings they read and how to test on a phone today.',
+    'Os alvos iOS e Android não estão disponíveis na 0.5.0. O que os builders vão gerar, as configurações que leem e como testar em um celular hoje.',
   ),
   source: 'src/cli/builders/IosBuilder.ts',
   related: ['/cli/build', '/simulator/egmgo', '/cli/go', '/tools/config', '/monetization/ads'],

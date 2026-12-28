@@ -42,7 +42,7 @@ egm build desktop --no-prompt # never ask (the default without a terminal)`,
       blocks: [
         {
           type: 'table',
-          head: [t('Platform', 'Plataforma'), t('Status in 0.2.0', 'Situação na 0.2.0'), t('Intended output', 'Saída prevista')],
+          head: [t('Platform', 'Plataforma'), t('Status in 0.5.0', 'Situação na 0.5.0'), t('Intended output', 'Saída prevista')],
           rows: [
             [t('`desktop`', '`desktop`'), t('Available', 'Disponível'), t('`.app` + `.dmg` (macOS), `.msi` + `.exe` (Windows), `.AppImage` + `.deb` (Linux)', '`.app` + `.dmg` (macOS), `.msi` + `.exe` (Windows), `.AppImage` + `.deb` (Linux)')],
             [t('`web`', '`web`'), t('Not available yet', 'Ainda não disponível'), t('Static bundle', 'Bundle estático')],

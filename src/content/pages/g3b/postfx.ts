@@ -4,8 +4,8 @@ const page: DocPage = {
   slug: '/3d/postfx',
   title: t('postfx', 'postfx'),
   description: t(
-    'Bloom, vignette and FXAA through createPostFX, with automatic fallback on phones and in environments without WebGL.',
-    'Bloom, vinheta e FXAA com createPostFX, com queda automática em celulares e em ambientes sem WebGL.',
+    'A film finish through createFilmLook, or bloom, vignette and FXAA through createPostFX, with automatic fallback on phones and in environments without WebGL.',
+    'Um acabamento de cinema com createFilmLook, ou bloom, vinheta e FXAA com createPostFX, com queda automática em celulares e em ambientes sem WebGL.',
   ),
   source: 'src/engine3d/postfx.ts',
   related: ['/3d/materials', '/3d/lights', '/3d/engine', '/3d/probe'],
@@ -47,8 +47,8 @@ if (fx.enabled) {
           kind: 'warning',
           title: t('Pass game.engine', 'Passe game.engine'),
           text: t(
-            '`createPostFX` reads `size` and `setRenderTarget`, which `game` does not have. It is one of four functions that need `game.engine` (with `orbitCamera`, `firstPerson` and `debug.showStats`).',
-            '`createPostFX` lê `size` e `setRenderTarget`, que o `game` não tem. Ela é uma das quatro funções que exigem `game.engine` (junto com `orbitCamera`, `firstPerson` e `debug.showStats`).',
+            '`createPostFX` reads `size` and `setRenderTarget`, which `game` does not have. The functions that need `game.engine` are `createPostFX`, `createFilmLook`, `lights.sky`, `orbitCamera`, `firstPerson` and `debug.showStats`.',
+            '`createPostFX` lê `size` e `setRenderTarget`, que o `game` não tem. As funções que recebem `game.engine` são `createPostFX`, `createFilmLook`, `lights.sky`, `orbitCamera`, `firstPerson` e `debug.showStats`.',
           ),
         },
       ],
@@ -104,6 +104,76 @@ if (fx.enabled) {
           text: t(
             'The composer applies tone mapping and sRGB conversion in its own output pass; without that pass the image comes out washed out and pale.',
             'O composer aplica tone mapping e conversão sRGB no seu próprio passe de saída; sem esse passe a imagem sai desbotada e pálida.',
+          ),
+        },
+      ],
+    },
+    {
+      id: 'film-look',
+      title: t('createFilmLook: the finish of a film', 'createFilmLook: o acabamento de um filme'),
+      blocks: [
+        {
+          type: 'p',
+          text: t(
+            '`createFilmLook(engine, options?)` gives a realistic scene its last touch: glow, colour grade, vignette and grain, joined in one full-screen pass. On an integrated Intel card at 1280x720, without edge smoothing, it measured 2.1 ms per frame lighter than `createPostFX` with bloom and vignette.',
+            'O `createFilmLook(engine, options?)` dá o toque final a uma cena realista: brilho, correção de cor, vinheta e grão, juntos num só passe de tela cheia. Numa placa Intel integrada em 1280x720, sem suavização de bordas, ele mediu 2,1 ms por quadro a menos que o `createPostFX` com bloom e vinheta.',
+          ),
+        },
+        {
+          type: 'table',
+          head: [t('Question', 'Pergunta'), t('createFilmLook', 'createFilmLook'), t('createPostFX', 'createPostFX')],
+          rows: [
+            [t('Best for', 'Melhor para'), t('realistic scenes, usually with [lights.sky](/3d/lights)', 'cenas realistas, em geral com [lights.sky](/3d/lights)'), t('neon, arcade, a strong tuned glow', 'neon, arcade, um brilho forte e ajustado')],
+            [t('Cost', 'Custo'), t('lower: the effects share one pass', 'menor: os efeitos dividem um passe'), t('higher: one pass per effect', 'maior: um passe por efeito')],
+            [t('Passes of your own', 'Passes seus'), t('no', 'não'), t('yes, through `composer`', 'sim, pelo `composer`')],
+          ],
+        },
+        {
+          type: 'code',
+          lang: 'ts',
+          title: t('A look that reacts to the game', 'Um acabamento que reage ao jogo'),
+          code: `import { createGame, createFilmLook, lights, models } from 'easy-game-maker/3d'
+
+// The look smooths the edges itself, so the canvas does not need to.
+const game = createGame({ antialias: false })
+lights.sky(game.engine, { preset: 'golden' })
+game.add(models.ground(60))
+
+const look = createFilmLook(game.engine, { grade: 0.6 })
+
+export async function onPlayerHit(): Promise<void> {
+  look.set({ aberration: 1, vignette: 0.8 })
+  await game.tweens.wait(0.2)
+  look.set({ aberration: 0, vignette: 0.4 })
+}`,
+        },
+        {
+          type: 'props',
+          title: t('Options', 'Opções'),
+          rows: [
+            { name: 'bloom', type: 'number', default: '0.35', description: t('Glow around what is brighter than white, 0 to 1.', 'Brilho em volta do que é mais claro que branco, de 0 a 1.') },
+            { name: 'grade', type: 'number', default: '0.5', description: t('Cool shadows, warm lights and a little contrast, 0 to 1.', 'Sombras frias, luzes quentes e um pouco de contraste, de 0 a 1.') },
+            { name: 'vignette', type: 'number', default: '0.4', description: t('Darker corners, 0 to 1.', 'Cantos mais escuros, de 0 a 1.') },
+            { name: 'grain', type: 'number', default: '0.25', description: t('Film grain, 0 to 1.', 'Grão de filme, de 0 a 1.') },
+            { name: 'aberration', type: 'number', default: '0', description: t('Colours that part at the edges, as in a cheap lens, 0 to 1.', 'Cores que se separam nas bordas, como numa lente barata, de 0 a 1.') },
+            { name: 'antialias', type: "'none' | 'fxaa' | 'msaa'", default: "'fxaa'", description: t('`fxaa` is cheap. `msaa` is the sharpest and very expensive on integrated graphics. With the engine\'s `quality`, the default is `none` in low and medium and `msaa` in high.', '`fxaa` é barato. `msaa` é o mais nítido e muito caro em placas integradas. Com o `quality` da engine, o padrão é `none` em low e medium e `msaa` em high.') },
+            { name: 'quality', type: "'auto' | 'on' | 'off'", default: "'auto'", description: t('As in `createPostFX`: `auto` skips the look on touch devices.', 'Como no `createPostFX`: `auto` pula o acabamento em aparelhos de toque.') },
+          ],
+        },
+        {
+          type: 'p',
+          text: t(
+            'It returns `{ enabled, set, setEnabled, dispose }`. `set` changes any of the five values at no cost. `enabled` is `false` when the look was skipped, and the methods still exist and do nothing.',
+            'Ele devolve `{ enabled, set, setEnabled, dispose }`. O `set` muda qualquer um dos cinco valores sem custo. O `enabled` é `false` quando o acabamento foi pulado, e os métodos continuam existindo sem fazer nada.',
+          ),
+        },
+        {
+          type: 'callout',
+          kind: 'warning',
+          title: t('One or the other', 'Um ou outro'),
+          text: t(
+            'Never use `createFilmLook` and `createPostFX` together: the last one created takes over the screen. To swap one look for another, call `dispose()` on the old one **before** creating the new one.',
+            'Nunca use `createFilmLook` e `createPostFX` juntos: o último criado assume a tela. Para trocar um acabamento por outro, chame `dispose()` no antigo **antes** de criar o novo.',
           ),
         },
       ],

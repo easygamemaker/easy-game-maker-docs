@@ -20,7 +20,7 @@ const page: DocPage = {
         },
         {
           type: 'p',
-          text: t('**What about web, iOS, Android, TV and consoles?** Not available in 0.2.0. Those builders exist in the code but are switched off, and the commands print "not available yet" and exit with code 1. They will open one target at a time. An EGM Marketplace for publishing is planned, not shipped. See [Web](/build/web), [iOS & Android](/build/mobile), [Smart TV](/build/tv) and [Consoles](/build/consoles).', '**E web, iOS, Android, TV e consoles?** Não estão disponíveis na 0.2.0. Esses builders existem no código, mas estão desligados, e os comandos imprimem "not available yet" e encerram com código 1. Eles serão abertos um alvo por vez. Um EGM Marketplace para publicação está planejado, mas ainda não existe. Veja [Web](/build/web), [iOS & Android](/build/mobile), [Smart TV](/build/tv) e [Consoles](/build/consoles).'),
+          text: t('**What about web, iOS, Android, TV and consoles?** Not available in 0.5.0. Those builders exist in the code but are switched off, and the commands print "not available yet" and exit with code 1. They will open one target at a time. An EGM Marketplace for publishing is planned, not shipped. See [Web](/build/web), [iOS & Android](/build/mobile), [Smart TV](/build/tv) and [Consoles](/build/consoles).', '**E web, iOS, Android, TV e consoles?** Não estão disponíveis na 0.5.0. Esses builders existem no código, mas estão desligados, e os comandos imprimem "not available yet" e encerram com código 1. Eles serão abertos um alvo por vez. Um EGM Marketplace para publicação está planejado, mas ainda não existe. Veja [Web](/build/web), [iOS & Android](/build/mobile), [Smart TV](/build/tv) e [Consoles](/build/consoles).'),
         },
         {
           type: 'p',
@@ -103,7 +103,7 @@ app.run()`,
       blocks: [
         {
           type: 'p',
-          text: t('**What license is it under?** MIT. The package is published as `easy-game-maker`, version 0.2.0, requiring Node.js 18 or newer.', '**Qual é a licença?** MIT. O pacote é publicado como `easy-game-maker`, versão 0.2.0, e exige Node.js 18 ou mais novo.'),
+          text: t('**What license is it under?** MIT. The package is published as `easy-game-maker`, version 0.5.0, requiring Node.js 18 or newer.', '**Qual é a licença?** MIT. O pacote é publicado como `easy-game-maker`, versão 0.5.0, e exige Node.js 18 ou mais novo.'),
         },
         {
           type: 'p',

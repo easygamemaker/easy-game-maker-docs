@@ -48,10 +48,12 @@ const page: DocPage = {
             { name: 'far', type: 'number', default: '500', description: t('Camera far plane.', 'Plano distante da câmera.') },
             { name: 'cameraPosition', type: '[number, number, number]', default: '[0, 4, 10]', description: t('Initial camera position.', 'Posição inicial da câmera.') },
             { name: 'lookAt', type: '[number, number, number]', default: '[0, 0, 0]', description: t('Initial camera target.', 'Alvo inicial da câmera.') },
-            { name: 'antialias', type: 'boolean', default: 'true', description: t('Renderer flag.', 'Flag do renderizador.') },
+            { name: 'quality', type: "'low' | 'medium' | 'high' | 'auto'", default: 'none', description: t('How much the picture may cost. See Quality below.', 'Quanto a imagem pode custar. Veja Qualidade abaixo.') },
+            { name: 'antialias', type: 'boolean', default: 'true', description: t('Renderer flag. `quality` changes the default.', 'Flag do renderizador. O `quality` muda o padrão.') },
+            { name: 'powerPreference', type: "'high-performance' | 'low-power' | 'default'", default: "'high-performance'", description: t('Which graphics card to ask for on a machine with two. `low-power` asks for the integrated one.', 'Qual placa de vídeo pedir numa máquina com duas. `low-power` pede a integrada.') },
             { name: 'alpha', type: 'boolean', default: 'false', description: t('Renderer flag.', 'Flag do renderizador.') },
             { name: 'shadows', type: 'boolean', default: 'true', description: t('Enables the shadow map (PCF, `THREE.PCFShadowMap`).', 'Ativa o shadow map (com PCF, Percentage-Closer Filtering, no modo `THREE.PCFShadowMap`).') },
-            { name: 'maxPixelRatio', type: 'number', default: '2', description: t('Beyond 2 the extra pixels cost framerate and nobody can see them.', 'Acima de 2, os pixels extras custam framerate e ninguém os enxerga.') },
+            { name: 'maxPixelRatio', type: 'number', default: '2', description: t('Beyond 2 the extra pixels cost framerate and nobody can see them. `quality` changes the default.', 'Acima de 2, os pixels extras custam framerate e ninguém os enxerga. O `quality` muda o padrão.') },
             { name: 'toneMapping', type: 'THREE.ToneMapping', default: 'ACES filmic', description: t('Output tone mapping.', 'Tone mapping da saída.') },
             { name: 'exposure', type: 'number', default: '1', description: t('Output exposure.', 'Exposição da saída.') },
             { name: 'pauseWhenHidden', type: 'boolean', default: 'true', description: t('A tab that loses focus stops, so the player does not come back to a spent power-up.', 'Uma aba que perde o foco pausa, para o jogador não voltar a um power-up já gasto.') },
@@ -81,6 +83,7 @@ const page: DocPage = {
             { name: 'size', type: '{ width, height }', description: t('Size in CSS pixels.', 'Tamanho em pixels CSS (Cascading Style Sheets).') },
             { name: 'dt, elapsed, frame, fps', type: 'number', description: t('Per-frame values. `fps` is smoothed.', 'Valores por quadro. O `fps` é suavizado.') },
             { name: 'timeScale', type: 'number', default: '1', description: t('1 is normal speed. 0.3 is slow motion, 0 freezes while still rendering.', '1 é a velocidade normal. 0.3 é câmera lenta, 0 congela mas continua renderizando.') },
+            { name: 'quality', type: '{ level, scale }', readonly: true, description: t('The level in use (`null` when none was asked for) and the scale of the resolution now, from 0.6 to 1.', 'O nível em uso (`null` quando nenhum foi pedido) e a escala da resolução agora, de 0,6 a 1.') },
             { name: 'running, paused', type: 'boolean', readonly: true, description: t('Loop state.', 'Estado do loop.') },
           ],
         },
@@ -106,6 +109,52 @@ const page: DocPage = {
           text: t(
             '`dt` is already clamped to at most 1/15 of a second (then multiplied by `timeScale`), so a backgrounded tab does not return with a two-second frame that throws everything through the floor.',
             'O `dt` já é limitado a no máximo 1/15 de segundo (e depois multiplicado pelo `timeScale`), então uma aba em segundo plano não volta com um quadro de dois segundos que joga tudo através do chão.',
+          ),
+        },
+      ],
+    },
+    {
+      id: 'quality',
+      title: t('Quality: keeping the game fluid', 'Qualidade: manter o jogo fluido'),
+      blocks: [
+        {
+          type: 'p',
+          text: t(
+            '`createGame({ quality: \'auto\' })` picks a level for the device (`low` on touch, `medium` elsewhere) and then watches the frame rate. While the game stays clearly under 60 fps (about 53 or less) it lowers the resolution, down to 60%, and raises it again when there is room. If fewer pixels do not help (a busy CPU, a screen held at 30 Hz), it goes back to the full resolution and tries again only after a minute or more, or when the game gets much slower.',
+            '`createGame({ quality: \'auto\' })` escolhe um nível para o aparelho (`low` em telas de toque, `medium` nos outros) e depois acompanha a taxa de quadros. Enquanto o jogo fica claramente abaixo de 60 fps (uns 53 ou menos), ele baixa a resolução, até 60%, e sobe de novo quando sobra folga. Se menos pixels não ajudam (uma CPU ocupada, uma tela presa em 30 Hz), ele volta à resolução cheia e só tenta outra vez depois de um minuto ou mais, ou quando o jogo fica bem mais lento.',
+          ),
+        },
+        {
+          type: 'table',
+          head: [t('Level', 'Nível'), t('Pixels per CSS pixel, at most', 'Pixels por pixel CSS, no máximo'), t('Canvas antialias', 'Antialias do canvas'), t('Edges in createFilmLook', 'Bordas no createFilmLook')],
+          rows: [
+            [t('`low`', '`low`'), t('1', '1'), t('no', 'não'), t('`none`', '`none`')],
+            [t('`medium`', '`medium`'), t('1.25', '1,25'), t('no', 'não'), t('`none`', '`none`')],
+            [t('`high`', '`high`'), t('2', '2'), t('yes', 'sim'), t('`msaa`', '`msaa`')],
+          ],
+        },
+        {
+          type: 'code',
+          lang: 'ts',
+          title: t('Scaling your own costs with the level', 'Ajustando os seus próprios custos pelo nível'),
+          code: `import { createGame, lights, models } from 'easy-game-maker/3d'
+
+const game = createGame({ quality: 'auto' })
+lights.daylight(game.scene)
+game.add(models.ground(80))
+
+const trees = game.engine.quality.level === 'low' ? 20 : 80
+for (let i = 0; i < trees; i++) {
+  const angle = (i / trees) * Math.PI * 2
+  const tree = game.add(models.tree())
+  tree.position.set(Math.cos(angle) * 25, 0, Math.sin(angle) * 25)
+}`,
+        },
+        {
+          type: 'p',
+          text: t(
+            'A fixed level never changes by itself. `maxPixelRatio` and `antialias` win over the level when you pass them. Without `quality` the engine behaves as it always did: `antialias` on and up to 2 pixels.',
+            'Um nível fixo nunca muda sozinho. `maxPixelRatio` e `antialias` vencem o nível quando você os informa. Sem `quality`, a engine se comporta como sempre: `antialias` ligado e até 2 pixels.',
           ),
         },
       ],

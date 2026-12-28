@@ -46,8 +46,8 @@ const page: DocPage = {
         {
           type: 'p',
           text: t(
-            'This documentation describes version 0.2.0. The engine, the simulator and the visual editor work. Packaging is the part that is still narrow.',
-            'Esta documentação descreve a versão 0.2.0. A engine, o simulador e o editor visual funcionam. O empacotamento é a parte que ainda é restrita.',
+            'This documentation describes version 0.5.0. The engine, the simulator and the visual editor work. Packaging is the part that is still narrow.',
+            'Esta documentação descreve a versão 0.5.0. A engine, o simulador e o editor visual funcionam. O empacotamento é a parte que ainda é restrita.',
           ),
         },
         {

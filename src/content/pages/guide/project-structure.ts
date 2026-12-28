@@ -45,8 +45,8 @@ const page: DocPage = {
         {
           type: 'p',
           text: t(
-            'The scaffolded `package.json` depends on `easy-game-maker` (`^0.2.0`), with `vite`, `vitest` and `happy-dom` as dev dependencies, and defines the scripts `dev` (`egm simulate`), `test` (`egm test`), `build` and `build:desktop` (both `egm build desktop`). A `vitest.config.ts` sits next to `vite.config.ts`.',
-            'O `package.json` gerado depende de `easy-game-maker` (`^0.2.0`), com `vite`, `vitest` e `happy-dom` como dependências de desenvolvimento, e define os scripts `dev` (`egm simulate`), `test` (`egm test`), `build` e `build:desktop` (ambos `egm build desktop`). Um `vitest.config.ts` fica ao lado do `vite.config.ts`.',
+            'The scaffolded `package.json` depends on `easy-game-maker` (`^0.5.0`), with `vite`, `vitest` and `happy-dom` as dev dependencies, and defines the scripts `dev` (`egm simulate`), `test` (`egm test`), `build` and `build:desktop` (both `egm build desktop`). A `vitest.config.ts` sits next to `vite.config.ts`.',
+            'O `package.json` gerado depende de `easy-game-maker` (`^0.5.0`), com `vite`, `vitest` e `happy-dom` como dependências de desenvolvimento, e define os scripts `dev` (`egm simulate`), `test` (`egm test`), `build` e `build:desktop` (ambos `egm build desktop`). Um `vitest.config.ts` fica ao lado do `vite.config.ts`.',
           ),
         },
       ],

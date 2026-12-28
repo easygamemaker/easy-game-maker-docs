@@ -44,8 +44,8 @@ egm --version`,
         {
           type: 'p',
           text: t(
-            '`egm --version` prints the version read from the package, `0.2.0` for this documentation. The same package is what your game imports, so the project you create depends on `easy-game-maker` too (scaffolded as `^0.2.0`).',
-            '`egm --version` imprime a versão lida do pacote, `0.2.0` nesta documentação. O mesmo pacote é o que o seu jogo importa, então o projeto criado também depende de `easy-game-maker` (gerado como `^0.2.0`).',
+            '`egm --version` prints the version read from the package, `0.5.0` for this documentation. The same package is what your game imports, so the project you create depends on `easy-game-maker` too (scaffolded as `^0.5.0`).',
+            '`egm --version` imprime a versão lida do pacote, `0.5.0` nesta documentação. O mesmo pacote é o que o seu jogo importa, então o projeto criado também depende de `easy-game-maker` (gerado como `^0.5.0`).',
           ),
         },
       ],

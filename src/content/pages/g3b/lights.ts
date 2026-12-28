@@ -4,8 +4,8 @@ const page: DocPage = {
   slug: '/3d/lights',
   title: t('lights', 'lights'),
   description: t(
-    'Complete light rigs (key, fill, bounce and a tuned shadow camera), plus lights that follow objects and cheap blob shadows.',
-    'Rigs de luz completos (principal, preenchimento, rebatida e câmera de sombra ajustada), além de luzes que seguem objetos e sombras de bolha baratas.',
+    'One sky for all the light of a realistic scene, complete light rigs (key, fill, bounce and a tuned shadow camera), plus lights that follow objects and cheap blob shadows.',
+    'Um céu para toda a luz de uma cena realista, rigs de luz completos (principal, preenchimento, rebatida e câmera de sombra ajustada), além de luzes que seguem objetos e sombras de bolha baratas.',
   ),
   source: 'src/engine3d/lighting.ts',
   related: ['/3d/materials', '/3d/models', '/3d/postfx', '/3d/debug'],
@@ -24,8 +24,8 @@ const page: DocPage = {
         {
           type: 'p',
           text: t(
-            'The first argument of every rig is the scene (`game.scene`). Rigs add their lights to it and return them so a game can animate or tweak them. Shadows only appear when the engine has `shadows` enabled (the default).',
-            'O primeiro argumento de todo rig é a cena (`game.scene`). Os rigs adicionam suas luzes a ela e as devolvem para o jogo animar ou ajustar. As sombras só aparecem quando a engine está com `shadows` ligado (o padrão).',
+            'The first argument of every rig is the scene (`game.scene`), except `lights.sky`, which takes `game.engine`. Rigs add their lights to it and return them so a game can animate or tweak them. Shadows only appear when the engine has `shadows` enabled (the default).',
+            'O primeiro argumento de todo rig é a cena (`game.scene`), menos o do `lights.sky`, que recebe `game.engine`. Os rigs adicionam suas luzes a ela e as devolvem para o jogo animar ou ajustar. As sombras só aparecem quando a engine está com `shadows` ligado (o padrão).',
           ),
         },
         {
@@ -47,6 +47,73 @@ game.onUpdate((_dt, elapsed) => {
   shadow.update()
 })
 console.log('sun casts shadows:', sun.castShadow)`,
+        },
+      ],
+    },
+    {
+      id: 'sky',
+      title: t('sky: one source for all the light', 'sky: uma fonte para toda a luz'),
+      blocks: [
+        {
+          type: 'p',
+          text: t(
+            'What makes an object look pasted onto a scene is light that does not come from the sky behind it. `lights.sky(game.engine, options?)` draws one sky and takes everything from it: the background, the ambient light, the reflections, the colour of the fog and the sun. It is the realistic choice outdoors.',
+            'O que faz um objeto parecer colado na cena é uma luz que não vem do céu atrás dele. O `lights.sky(game.engine, options?)` desenha um céu só e tira tudo dele: o fundo, a luz ambiente, os reflexos, a cor da névoa e o sol. É a escolha realista para cenas ao ar livre.',
+          ),
+        },
+        {
+          type: 'image',
+          src: '/images/3d-sky-presets.webp',
+          alt: t('The same scene with the day, golden and night skies', 'A mesma cena com os céus day, golden e night'),
+          caption: t('The day, golden and night presets, all with createFilmLook. Drawn by the engine.', 'Os presets day, golden e night, todos com createFilmLook. Desenhado pela engine.'),
+        },
+        {
+          type: 'code',
+          lang: 'ts',
+          title: t('A late afternoon that turns into night', 'Um fim de tarde que vira noite'),
+          code: `import { createGame, createFilmLook, lights, materials, models } from 'easy-game-maker/3d'
+
+const game = createGame({ antialias: false, fog: { near: 20, far: 90 } })
+const sky = lights.sky(game.engine, { preset: 'golden', area: 40 })
+createFilmLook(game.engine)
+
+game.add(models.ground(120, { color: '#8a8272' }))
+game.add(models.sphere(1, { position: [0, 1, 0], material: materials.metal('#ffffff') }))
+
+// Changing the sky takes tens of milliseconds: do it between levels, not every frame.
+async function sunset() {
+  await game.tweens.wait(20)
+  sky.set({ preset: 'night' })
+}
+void sunset()`,
+        },
+        {
+          type: 'props',
+          title: t('Options', 'Opções'),
+          rows: [
+            { name: 'preset', type: "'day' | 'golden' | 'night'", default: "'day'", description: t('Clear day, a low warm sun with long shadows, or a cold moon.', 'Dia limpo, um sol baixo e quente com sombras longas, ou uma lua fria.') },
+            { name: 'colors', type: '{ zenith?, horizon?, ground?, sun? }', description: t('Replaces colours of the preset, one by one.', 'Troca cores do preset, uma a uma.') },
+            { name: 'elevation, azimuth', type: 'number', description: t('Where the sun is, in degrees: height above the horizon, and turn around the vertical (0 is +Z, 90 is +X). Each preset has its own.', 'Onde está o sol, em graus: altura acima do horizonte e giro em torno da vertical (0 é +Z, 90 é +X). Cada preset tem o seu.') },
+            { name: 'intensity', type: 'number', description: t('Strength of the sun. Each preset has its own.', 'Força do sol. Cada preset tem a sua.') },
+            { name: 'ambient', type: 'number', default: '1', description: t('Strength of the ambient light and the reflections.', 'Força da luz ambiente e dos reflexos.') },
+            { name: 'target, shadows, area, mapSize', type: '', description: t('The shadow box of the sun, as in the other rigs.', 'A caixa de sombra do sol, como nos outros rigs.') },
+          ],
+        },
+        {
+          type: 'p',
+          text: t(
+            'It returns `{ sun, baked, set, dispose }`. `set(change)` keeps what you do not mention, and a new `preset` starts over from that preset. `dispose()` gives the scene back its previous background, ambient light and fog colour. `baked` is `false` without WebGL, where a flat colour and a simple light stand in.',
+            'Ele devolve `{ sun, baked, set, dispose }`. O `set(change)` mantém o que você não menciona, e um novo `preset` recomeça daquele preset. O `dispose()` devolve à cena o fundo, a luz ambiente e a cor da névoa que ela tinha. O `baked` é `false` sem WebGL, onde uma cor lisa e uma luz simples ficam no lugar.',
+          ),
+        },
+        {
+          type: 'callout',
+          kind: 'warning',
+          title: t('Before you choose it', 'Antes de escolher'),
+          text: t(
+            'It **replaces** `daylight` and the others: adding both lights the scene twice. On integrated graphics it costs 2 to 4 ms per frame more than `daylight` at 1280x720. `materials.toon` takes only the sun and goes black in the shade: for a cartoon look, stay with `daylight`.',
+            'Ele **substitui** o `daylight` e os outros: usar os dois ilumina a cena duas vezes. Em placas integradas ele custa de 2 a 4 ms por quadro a mais que o `daylight` em 1280x720. O `materials.toon` recebe só o sol e fica preto na sombra: para um visual de desenho, continue com o `daylight`.',
+          ),
         },
       ],
     },

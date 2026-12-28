@@ -130,6 +130,7 @@ export const NAVIGATION: NavSection[] = [
     icon: '📘',
     items: [
       item('/guide/whats-new-0-3', 'What is new in 0.3', 'Novidades da 0.3', 'NEW', '2d'),
+      item('/guide/whats-new-0-5', 'What is new in 0.5', 'Novidades da 0.5', 'NEW', '3d'),
       item('/guide/recipes-2d', '2D Recipes', 'Receitas 2D', undefined, '2d'),
       item('/guide/recipes-3d', '3D Recipes', 'Receitas 3D', undefined, '3d'),
       item('/guide/ai', 'Building with AI', 'Criando com IA'),

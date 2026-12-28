@@ -4,8 +4,8 @@ const page: DocPage = {
   slug: '/build/tv',
   title: t('Smart TV', 'Smart TV'),
   description: t(
-    'The Tizen, webOS, Android TV and tvOS targets are not available in 0.2.0. What they will produce and how to make a game that works with a remote today.',
-    'Os alvos Tizen, webOS, Android TV e tvOS não estão disponíveis na 0.2.0. O que vão gerar e como fazer hoje um jogo que funcione com controle remoto.',
+    'The Tizen, webOS, Android TV and tvOS targets are not available in 0.5.0. What they will produce and how to make a game that works with a remote today.',
+    'Os alvos Tizen, webOS, Android TV e tvOS não estão disponíveis na 0.5.0. O que vão gerar e como fazer hoje um jogo que funcione com controle remoto.',
   ),
   source: 'src/cli/builders/AndroidTvBuilder.ts',
   related: ['/cli/build', '/input/gamepad', '/build/consoles', '/build/desktop'],
