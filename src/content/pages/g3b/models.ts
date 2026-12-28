@@ -195,8 +195,8 @@ setInterval(fire, 400)`,
         {
           type: 'p',
           text: t(
-            '`models.loadModel(url)` loads a `.glb` or `.gltf` (glTF, the GL Transmission Format) and resolves `{ scene, animations, gltf }` with shadows already enabled. Pair `animations` with `anim.createMixer`. `models.loadTexture(url, { data, repeat })` resolves a texture tagged sRGB unless `data: true` (normal or roughness maps), tiled `repeat: [x, y]` times when given.',
-            '`models.loadModel(url)` carrega um `.glb` ou `.gltf` (glTF, o GL Transmission Format) e resolve `{ scene, animations, gltf }` com as sombras já ligadas. Combine `animations` com `anim.createMixer`. `models.loadTexture(url, { data, repeat })` resolve uma textura marcada como sRGB, a menos que `data: true` (mapas de normal ou rugosidade), repetida `repeat: [x, y]` vezes quando informado.',
+            '`models.loadModel(url, { strict = false })` loads a `.glb` or `.gltf` (glTF, the GL Transmission Format) and resolves `{ scene, animations, gltf, missing }` with shadows already enabled. Pair `animations` with `anim.createMixer`. `models.loadTexture(url, { data, repeat })` resolves a texture tagged sRGB unless `data: true` (normal or roughness maps), tiled `repeat: [x, y]` times when given.',
+            '`models.loadModel(url, { strict = false })` carrega um `.glb` ou `.gltf` (glTF, o GL Transmission Format) e resolve `{ scene, animations, gltf, missing }` com as sombras já ligadas. Combine `animations` com `anim.createMixer`. `models.loadTexture(url, { data, repeat })` resolve uma textura marcada como sRGB, a menos que `data: true` (mapas de normal ou rugosidade), repetida `repeat: [x, y]` vezes quando informado.',
           ),
         },
         {
@@ -215,6 +215,13 @@ async function main() {
   mixer.play(mixer.names()[0] ?? '')
 }
 main().catch((error) => console.error('model failed to load', error))`,
+        },
+        {
+          type: 'p',
+          text: t(
+            'Textures may be packed inside the `.glb` or sit in files next to it: both work in a game published on EGM Play. A texture that fails does not stop the model. Its name goes to `missing` (an empty list when all is well) and the console gets one warning. Pass `strict: true` to reject the promise instead.',
+            'As texturas podem estar embutidas no `.glb` ou em arquivos ao lado dele: as duas formas funcionam num jogo publicado no EGM Play. Uma textura que falha não impede o modelo de abrir. O nome dela vai para `missing` (uma lista vazia quando está tudo certo) e o console recebe um aviso. Passe `strict: true` para rejeitar a promise nesse caso.',
+          ),
         },
         {
           type: 'callout',

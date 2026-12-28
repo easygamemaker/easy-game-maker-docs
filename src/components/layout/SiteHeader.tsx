@@ -74,7 +74,7 @@ export function SiteHeader() {
             <span className="hidden text-sm font-semibold text-[#f0f0f8] sm:block">
               EGM <span className="font-normal text-[#8888aa]">Docs</span>
             </span>
-            <span className="hidden rounded-md border border-[#6c63ff44] bg-[#6c63ff11] px-1.5 py-0.5 font-mono text-[10px] text-[#8b85ff] md:block">v0.2</span>
+            <span className="hidden rounded-md border border-[#6c63ff44] bg-[#6c63ff11] px-1.5 py-0.5 font-mono text-[10px] text-[#8b85ff] md:block">v0.5</span>
           </Link>
 
           <nav className="ml-2 hidden items-center gap-1 lg:flex" aria-label={t('Documentation areas', 'Áreas da documentação')}>

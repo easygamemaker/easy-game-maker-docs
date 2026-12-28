@@ -4,8 +4,8 @@ const page: DocPage = {
   slug: '/build/consoles',
   title: t('Consoles', 'Consoles'),
   description: t(
-    'The Xbox and PlayStation targets are not available in 0.2.0. What is planned, what each platform holder requires and how to prepare a game for a gamepad.',
-    'Os alvos Xbox e PlayStation não estão disponíveis na 0.2.0. O que está planejado, o que cada dona de plataforma exige e como preparar um jogo para gamepad.',
+    'The Xbox and PlayStation targets are not available in 0.5.0. What is planned, what each platform holder requires and how to prepare a game for a gamepad.',
+    'Os alvos Xbox e PlayStation não estão disponíveis na 0.5.0. O que está planejado, o que cada dona de plataforma exige e como preparar um jogo para gamepad.',
   ),
   source: 'src/cli/builders/XboxBuilder.ts',
   related: ['/cli/build', '/input/gamepad', '/build/tv', '/build/desktop'],

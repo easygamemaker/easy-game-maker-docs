@@ -156,8 +156,8 @@ export default defineConfig({
           type: 'callout',
           kind: 'info',
           text: t(
-            'The iOS and Android builders are not available in 0.2.0, so these two blocks have no effect on what you can build today. See [iOS & Android](/build/mobile).',
-            'Os builders iOS e Android não estão disponíveis na 0.2.0, então esses dois blocos não têm efeito sobre o que você consegue construir hoje. Veja [iOS & Android](/build/mobile).',
+            'The iOS and Android builders are not available in 0.5.0, so these two blocks have no effect on what you can build today. See [iOS & Android](/build/mobile).',
+            'Os builders iOS e Android não estão disponíveis na 0.5.0, então esses dois blocos não têm efeito sobre o que você consegue construir hoje. Veja [iOS & Android](/build/mobile).',
           ),
         },
       ],

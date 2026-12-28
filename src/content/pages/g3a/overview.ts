@@ -25,8 +25,8 @@ const page: DocPage = {
         {
           type: 'p',
           text: t(
-            '`three` is a peer dependency (0.185.x): the engine imports it and never bundles it. The engine version is exported as the string `ENGINE3D_VERSION` (currently `"0.2.0"`).',
-            '`three` é uma dependência peer (0.185.x): a engine importa o three e nunca o embute. A versão da engine é exportada como a string `ENGINE3D_VERSION` (hoje `"0.2.0"`).',
+            '`three` is a peer dependency (0.185.x): the engine imports it and never bundles it. The engine version is exported as the string `ENGINE3D_VERSION` (the same number as the package, `"0.5.0"` here).',
+            '`three` é uma dependência peer (0.185.x): a engine importa o three e nunca o embute. A versão da engine é exportada como a string `ENGINE3D_VERSION` (o mesmo número do pacote, aqui `"0.5.0"`).',
           ),
         },
         {
@@ -34,8 +34,8 @@ const page: DocPage = {
           kind: 'info',
           title: t('Build status', 'Situação do build'),
           text: t(
-            'Today `egm build` only works for desktop. The other platforms are not available yet, and the EGM Marketplace is planned.',
-            'Hoje o `egm build` só funciona para desktop. As outras plataformas ainda não estão disponíveis, e o EGM Marketplace está planejado.',
+            'Today `egm build` only works for desktop. The other platforms are not available yet. To put a game on the web marketplace, use [egm publish](/cli/publish).',
+            'Hoje o `egm build` só funciona para desktop. As outras plataformas ainda não estão disponíveis. Para colocar um jogo no marketplace da web, use o [egm publish](/cli/publish).',
           ),
         },
       ],
@@ -55,7 +55,7 @@ const page: DocPage = {
             [t('`math`', '`math`'), t('numbers, smoothing, random, easing', 'números, suavização, aleatório, easing'), t('[math](/3d/math)', '[math](/3d/math)')],
             [t('`models`', '`models`'), t('primitives, prefabs, instancing, pools, loaders', 'primitivos, prefabs, instâncias, pools, loaders'), t('[models](/3d/models)', '[models](/3d/models)')],
             [t('`materials`', '`materials`'), t('colours, surfaces, textures drawn in code', 'cores, superfícies, texturas desenhadas no código'), t('[materials](/3d/materials)', '[materials](/3d/materials)')],
-            [t('`lights`', '`lights`'), t('light rigs, attached lights, blob shadows', 'kits de luz, luzes anexadas, sombras blob'), t('[lights](/3d/lights)', '[lights](/3d/lights)')],
+            [t('`lights`', '`lights`'), t('the sky, light rigs, attached lights, blob shadows', 'o céu, kits de luz, luzes anexadas, sombras blob'), t('[lights](/3d/lights)', '[lights](/3d/lights)')],
             [t('`effects`', '`effects`'), t('particles, shockwaves, trails, ambience', 'partículas, ondas de choque, rastros, ambiente'), t('[effects](/3d/effects)', '[effects](/3d/effects)')],
             [t('`anim`', '`anim`'), t('tweens, springs, shake, flash, mixer', 'tweens, molas, tremor, flash, mixer'), t('[animation](/3d/animation)', '[animation](/3d/animation)')],
             [t('`debug`', '`debug`'), t('stats, helpers, collider view, throttled log', 'estatísticas, helpers, visão de colisores, log limitado'), t('[debug](/3d/debug)', '[debug](/3d/debug)')],

@@ -18,10 +18,10 @@ const page: DocPage = {
         {
           type: 'callout',
           kind: 'info',
-          title: t('Not released yet', 'Ainda não lançado'),
+          title: t('Available', 'Disponível'),
           text: t(
-            '`egm login`, `egm logout` and `egm publish` arrive with the next SDK release after 0.2.4. This page describes them ahead of the release.',
-            '`egm login`, `egm logout` e `egm publish` chegam na próxima versão do SDK (Software Development Kit) depois da 0.2.4. Esta página os descreve antes do lançamento.',
+            '`egm login`, `egm logout` and `egm publish` are part of the published package.',
+            '`egm login`, `egm logout` e `egm publish` fazem parte do pacote publicado.',
           ),
         },
       ],

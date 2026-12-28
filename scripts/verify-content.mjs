@@ -14,7 +14,7 @@ import { pathToFileURL } from 'node:url'
 import { rolldown } from 'rolldown'
 
 const root = resolve(import.meta.dirname, '..')
-const SDK_VERSION = process.env.EGM_SDK_VERSION ?? '0.3.0'
+const SDK_VERSION = process.env.EGM_SDK_VERSION ?? '0.5.0'
 // Optional: a local `npm pack` tarball of the SDK, to check snippets against code that is not published yet.
 const SDK_TARBALL = process.env.EGM_SDK_TARBALL ? resolve(process.env.EGM_SDK_TARBALL) : undefined
 const skipCompile = process.argv.includes('--skip-compile')

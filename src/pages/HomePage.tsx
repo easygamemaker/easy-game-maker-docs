@@ -71,7 +71,7 @@ function Hero() {
     <section className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] items-center gap-12 px-6 pb-20 pt-32 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:pt-40">
       <div className="min-w-0">
         <p className="rise font-mono text-xs uppercase tracking-[0.2em] text-[#8b85ff]" style={{ animationDelay: '40ms' }}>
-          {t('v0.2 · TypeScript · MIT', 'v0.2 · TypeScript · MIT')}
+          {t('v0.5 · TypeScript · MIT', 'v0.5 · TypeScript · MIT')}
         </p>
         <h1 className="rise mt-5 text-[2.6rem] font-bold leading-[1.05] tracking-tight text-[#f5f5ff] sm:text-6xl" style={{ animationDelay: '110ms' }}>
           {t('Build 2D and 3D games in', 'Crie jogos 2D e 3D em')}{' '}

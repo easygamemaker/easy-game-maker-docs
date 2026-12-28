@@ -56,11 +56,20 @@ export function stripDebug() {
           type: 'table',
           head: [t('Name', 'Nome'), t('Signature', 'Assinatura'), t('Notes', 'Notas')],
           rows: [
-            [t('`debug.showStats`', '`debug.showStats`'), t('`showStats(engine, { at = \'top-right\' }) => { element, remove() }`', '`showStats(engine, { at = \'top-right\' }) => { element, remove() }`'), t('A readout of framerate, draw calls, triangles, geometries and textures, rewritten four times a second. `at` is `"top-left"`, `"top-right"`, `"bottom-left"` or `"bottom-right"`.', 'Um painel com taxa de quadros, draw calls, triângulos, geometrias e texturas, reescrito quatro vezes por segundo. `at` é `"top-left"`, `"top-right"`, `"bottom-left"` ou `"bottom-right"`.')],
+            [t('`debug.showStats`', '`debug.showStats`'), t('`showStats(engine, { at = \'top-right\', gpu = true }) => { element, remove() }`', '`showStats(engine, { at = \'top-right\', gpu = true }) => { element, remove() }`'), t('A readout of framerate, time of the graphics card (`ms gpu`), draw calls, triangles, geometries and textures, rewritten four times a second. `at` is `"top-left"`, `"top-right"`, `"bottom-left"` or `"bottom-right"`.', 'Um painel com taxa de quadros, tempo da placa de vídeo (`ms gpu`), draw calls, triângulos, geometrias e texturas, reescrito quatro vezes por segundo. `at` é `"top-left"`, `"top-right"`, `"bottom-left"` ou `"bottom-right"`.')],
             [t('`debug.showHelpers`', '`debug.showHelpers`'), t('`showHelpers(engine, { grid = 40, axes = 5, light }) => { helpers, remove() }`', '`showHelpers(engine, { grid = 40, axes = 5, light }) => { helpers, remove() }`'), t('A grid, axes and (with `light`, a light that has a shadow) the shadow camera\'s frustum: shadows that vanish at the edge of the level are always that box being too small. `grid: 0` or `axes: 0` skips one.', 'Uma grade, eixos e (com `light`, uma luz que tenha sombra) o frustum da câmera de sombra: sombras que somem na borda da fase são sempre essa caixa pequena demais. `grid: 0` ou `axes: 0` pula um deles.')],
             [t('`debug.showColliders`', '`debug.showColliders`'), t('`showColliders(engine, physics, { color = \'#22c55e\' }) => { group, remove() }`', '`showColliders(engine, physics, { color = \'#22c55e\' }) => { group, remove() }`'), t('Draws a physics world\'s box colliders as wireframes and each body as an orange wireframe sphere, so mismatches with the art are visible.', 'Desenha os colisores de caixa de um mundo de física como wireframes e cada corpo como uma esfera wireframe laranja, para expor diferenças em relação à arte.')],
             [t('`debug.log`', '`debug.log`'), t('`log(label, value, everySeconds = 0.5)`', '`log(label, value, everySeconds = 0.5)`'), t('A throttled logger for values that change every frame: it prints a few times a second instead of ten thousand. It is the one place the engine writes to the console, on purpose.', 'Um logger com limite de frequência para valores que mudam a cada quadro: imprime algumas vezes por segundo em vez de dez mil. É o único lugar em que a engine escreve no console, de propósito.')],
           ],
+        },
+        {
+          type: 'callout',
+          kind: 'tip',
+          title: t('Watch ms gpu, not fps', 'Olhe o ms gpu, não o fps'),
+          text: t(
+            'The `ms gpu` line is how long the graphics card takes to draw one frame. A 60 Hz screen shows 60 fps both with a frame of 4 ms and with one of 15 ms, and only the second is about to stutter. The line needs Chrome or Edge on a computer; elsewhere it does not appear. Pass `gpu: false` to leave it out.',
+            'A linha `ms gpu` é quanto tempo a placa de vídeo leva para desenhar um quadro. Uma tela de 60 Hz mostra 60 fps tanto com um quadro de 4 ms quanto com um de 15 ms, e só o segundo está prestes a engasgar. A linha exige Chrome ou Edge num computador; nos outros ela não aparece. Passe `gpu: false` para deixá-la de fora.',
+          ),
         },
         {
           type: 'p',

@@ -18,10 +18,10 @@ const page: DocPage = {
         {
           type: 'callout',
           kind: 'info',
-          title: t('Not released yet', 'Ainda não lançado'),
+          title: t('Available', 'Disponível'),
           text: t(
-            '`egm publish` arrives with the next SDK release after 0.2.4, together with the play service it uploads to. This page describes it ahead of the release. It does not depend on `egm build web`, which stays disabled.',
-            '`egm publish` chega na próxima versão do SDK (Software Development Kit) depois da 0.2.4, junto com o serviço play para o qual ele envia. Esta página o descreve antes do lançamento. Ele não depende do `egm build web`, que continua desativado.',
+            '`egm publish` is part of the published package. It does not depend on `egm build web`, which stays disabled.',
+            '`egm publish` faz parte do pacote publicado. Ele não depende do `egm build web`, que continua desativado.',
           ),
         },
       ],

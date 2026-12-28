@@ -4,8 +4,8 @@ const page: DocPage = {
   slug: '/build/web',
   title: t('Web', 'Web'),
   description: t(
-    'The web target is not available in 0.2.0. What is planned, and how to host your game as a static site in the meantime.',
-    'O alvo web não está disponível na 0.2.0. O que está planejado e como hospedar o seu jogo como um site estático enquanto isso.',
+    'The web target is not available in 0.5.0. What is planned, and how to host your game as a static site in the meantime.',
+    'O alvo web não está disponível na 0.5.0. O que está planejado e como hospedar o seu jogo como um site estático enquanto isso.',
   ),
   source: 'src/cli/builders/WebBuilder.ts',
   related: ['/cli/build', '/build/desktop', '/tools/config', '/cli/simulate'],
@@ -54,8 +54,8 @@ const page: DocPage = {
         {
           type: 'p',
           text: t(
-            'Your project is a normal Vite project, so nothing stops you from running the same first step yourself. This is not a supported EGM path in 0.2.0, but it is the same command the builder uses:',
-            'O seu projeto é um projeto Vite normal, então nada impede você de executar por conta própria o mesmo primeiro passo. Esse não é um caminho suportado pelo EGM na 0.2.0, mas é o mesmo comando que o builder usa:',
+            'Your project is a normal Vite project, so nothing stops you from running the same first step yourself. This is not a supported EGM path in 0.5.0, but it is the same command the builder uses:',
+            'O seu projeto é um projeto Vite normal, então nada impede você de executar por conta própria o mesmo primeiro passo. Esse não é um caminho suportado pelo EGM na 0.5.0, mas é o mesmo comando que o builder usa:',
           ),
         },
         {

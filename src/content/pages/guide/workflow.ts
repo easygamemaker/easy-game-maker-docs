@@ -126,8 +126,8 @@ export default defineConfig({
           type: 'callout',
           kind: 'warning',
           text: t(
-            'There are no `build:ios` or `build:android` scripts, and `egm build ios` and `egm build android` are refused, because only desktop builds are available in 0.2.0.',
-            'Não existem scripts `build:ios` ou `build:android`, e `egm build ios` e `egm build android` são recusados, porque só builds desktop estão disponíveis na 0.2.0.',
+            'There are no `build:ios` or `build:android` scripts, and `egm build ios` and `egm build android` are refused, because only desktop builds are available in 0.5.0.',
+            'Não existem scripts `build:ios` ou `build:android`, e `egm build ios` e `egm build android` são recusados, porque só builds desktop estão disponíveis na 0.5.0.',
           ),
         },
       ],
