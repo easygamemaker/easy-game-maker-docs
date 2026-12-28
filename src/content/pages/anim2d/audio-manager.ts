@@ -99,6 +99,7 @@ const page: DocPage = {
             { name: 'music', type: 'MusicPlayer', readonly: true, description: t('One current track with crossfade, loop points, pause and resume. See [MusicPlayer](/audio/music).', 'Uma faixa atual com crossfade, pontos de laço, pausa e retomada. Veja [MusicPlayer](/audio/music).') },
             { name: 'persist(target)', type: 'void', description: t('Saves and restores volumes and mute through a `SaveManager`. See [AudioBus](/audio/bus).', 'Salva e restaura volumes e mudo por um `SaveManager`. Veja [AudioBus](/audio/bus).') },
             { name: 'pauseWhenHidden', type: 'boolean', default: 'false', description: t('Suspend the context while the page is hidden.', 'Suspende o contexto enquanto a página está oculta.') },
+            { name: 'hold() / release()', type: 'void', description: t('Stops every sound where it is, and lets it go on. `App` uses them while the game has no video. Sounds asked for meanwhile do not play.', 'Para todos os sons onde estão e deixa que continuem. O `App` usa os dois enquanto o jogo está sem vídeo. Sons pedidos nesse meio-tempo não tocam.') },
           ],
         },
       ],
